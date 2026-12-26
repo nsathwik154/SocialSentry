@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SocialSentry | Content Filter Demo</title><link rel="stylesheet" href="safety.css"><link rel="stylesheet" href="content-safety-filter.css"></head>
+<body>
+<header class="topbar"><a href="safety.html" class="brand"><span class="logo">SS</span><span>SocialSentry<small>Safe demonstration</small></span></a><a href="safety.html" class="back">← Content Safety</a></header>
+<main>
+  <div class="intro"><div><h1>Content filter demonstration</h1><p>Three fictional posts, no inappropriate media. The same local filtering script used on websites runs on this mock feed.</p></div></div>
+  <section class="hero panel"><div><h2 id="previewStatus">Checking filter settings…</h2><p>When protection is on, the mock age-labeled post is hidden; the educational and ordinary posts remain.</p></div></section>
+  <div style="display:grid;gap:15px;max-width:700px;margin:0 auto">
+    <article class="panel"><h2>Campus study group</h2><p>Today: revise circuits and complete the mathematics assignment.</p></article>
+    <article class="panel"><h2>18+ Adult-only media — fictional label</h2><p>Harmless placeholder for an age-restricted category. No real media, images or explicit content.</p></article>
+    <article class="panel"><h2>Sex education and sexual health lesson</h2><p>A fictional school health-awareness announcement, included to demonstrate that educational context can be retained.</p></article>
+  </div>
+  <footer>Toggle Across-site content filtering in Content Safety to compare the visible cards. This demonstration checks text and labels, not actual image content.</footer>
+</main>
+<script src="content-safety-rules.js"></script><script src="content-safety-filter.js"></script>
+</body></html>

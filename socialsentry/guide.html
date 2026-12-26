@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SocialSentry | Examination Guide</title><link rel="stylesheet" href="safety.css"><link rel="stylesheet" href="guide.css"></head>
+<body>
+<header class="topbar"><a href="dashboard.html" class="brand"><span class="logo">SS</span><span>SocialSentry<small>Student safety system</small></span></a><a class="back" href="dashboard.html">← Student Dashboard</a></header>
+<main>
+  <div class="intro"><div><h1>Project demonstration &amp; viva</h1><p>A simple explanation of SocialSentry, a safe live demo, and common examiner questions.</p></div><span class="status ok">Version 2.0.0</span></div>
+  <nav class="guide-nav" aria-label="Guide sections"><a href="#overview">Introduction</a><a href="#demo">Live demonstration</a><a href="#architecture">How it works</a><a href="#viva">Examiner questions</a><a href="#limits">Limitations</a></nav>
+  <section class="panel overview" id="overview">
+    <h2>What is SocialSentry?</h2>
+    <p class="lead">SocialSentry is a Chrome extension that helps students use existing social networking sites more safely and with fewer distractions.</p>
+    <div class="guide-grid">
+      <div><h3>Problem</h3><p>Academic distractions, privacy and security risks, misinformation, and exposure of minors to age-inappropriate content.</p></div>
+      <div><h3>Solution</h3><p>A student-focused browser companion that combines website controls, browsing-time analytics, local safety checks, fact-checking assistance and timed study sessions.</p></div>
+    </div>
+    <div class="speech"><h3>Opening statement for your viva</h3><p>Good morning. Our project is SocialSentry, a browser extension designed to support safer and more productive social media usage for students. It reduces distractions through Focus Mode, tracks browsing time, warns about privacy risks, helps users verify suspicious claims and restricts selected inappropriate websites and posts. Exam Mode provides timed study sessions. We developed a working prototype that uses local browser storage and does not require a paid API. Our goal is to improve student digital wellbeing while allowing students to continue using existing platforms.</p></div>
+    <p class="note">This is a companion extension, not a new social networking platform, messaging app or guaranteed parental-control system.</p>
+  </section>
+  <section class="panel" id="demo">
+    <h2>Live demonstration</h2><p>Use harmless examples. Keep the normal Focus Mode, Content Safety demo and Exam Mode from accidentally overlapping.</p>
+    <div class="demo-steps">
+      <article class="step"><span class="number">1</span><div><h3>Focus Mode and website manager</h3><p>Open the dashboard, add or enable a harmless test domain such as example.com, turn on Focus Mode and open the test site in a new tab. Turn Focus Mode off and open it again. Remove the test domain if you no longer need it.</p><a class="link" href="dashboard.html#blockManager">Open Website Block Manager ↗</a></div></article>
+      <article class="step"><span class="number">2</span><div><h3>Screen time and dashboard</h3><p>Browse a normal website in a focused Chrome window for at least one minute. Return to the dashboard and show active browsing estimates and domain-wise usage. The numbers are device-local estimates, not whole-device screen time.</p><a class="link" href="dashboard.html#analytics">Open Screen Time Analytics ↗</a></div></article>
+      <article class="step"><span class="number">3</span><div><h3>Privacy Guardian</h3><p>Show the protection switches and the real scan counters on your dashboard. Explain that HTTP, suspicious address patterns and insecure sensitive-form attributes are checked, without reading entered passwords or form values. No unsafe website is needed for the demo.</p><a class="link" href="dashboard.html#privacyGuardian">Open Privacy Guardian ↗</a></div></article>
+      <article class="step"><span class="number">4</span><div><h3>Smart Fact Checker</h3><p>Click Open Fact Checker, then click <strong>Try a fictional example</strong>. The sample is analyzed automatically. Point to the sharing-pressure and exaggerated-certainty warnings. Explain that users must check evidence independently.</p><a class="link" href="factcheck.html">Open Fact Checker ↗</a></div></article>
+      <article class="step"><span class="number">5</span><div><h3>Content Safety Guardian</h3><p>Enable Content Safety and across-site filtering. Click <strong>Open content-filter demo</strong>. One harmless, fictional age-labeled post is hidden and the ordinary and educational posts remain. You can also use Start safe demo and Open test website to show domain blocking. Stop the website demo afterwards.</p><a class="link" href="safety.html">Open Content Safety ↗</a></div></article>
+      <article class="step"><span class="number">6</span><div><h3>Exam Mode</h3><p>Ensure manual Focus Mode is off and the test domain is on the enabled distraction list. Open Exam Mode, select <strong>1 min demo</strong> and start. Show the countdown and verify the selected site is restricted. Pause or allow the session to finish and retry the site; exam-only rules are removed. Separate safety restrictions can still apply.</p><a class="link" href="exam.html">Open Exam Mode ↗</a></div></article>
+    </div>
+  </section>
+  <section class="panel" id="architecture">
+    <h2>How the extension works</h2><p>Each part has a clear purpose. All the core features are bundled in the extension.</p>
+    <div class="architecture" aria-label="System architecture">
+      <div class="arch-box"><h3>Student</h3><p>Popup and dashboard</p></div><span class="arrow">→</span>
+      <div class="arch-box"><h3>Background engine</h3><p>Website rules, timer, browsing estimates and privacy events</p></div><span class="arrow">→</span>
+      <div class="arch-box"><h3>Chrome APIs</h3><p>Network rules, tabs, alarms and local storage</p></div>
+    </div>
+    <div class="guide-grid tech">
+      <div><h3>HTML &amp; CSS</h3><p>Popup, dashboard and separate feature pages.</p></div>
+      <div><h3>JavaScript</h3><p>Business logic, user inputs, analysis and UI updates.</p></div>
+      <div><h3>Manifest V3</h3><p>Browser extension configuration and permissions.</p></div>
+      <div><h3>Content scripts</h3><p>Local website indicators, selected text and age-label checks.</p></div>
+      <div><h3>Browser storage</h3><p>Preferences, domain-level browsing estimates, security indicators and timer history.</p></div>
+      <div><h3>Network request rules</h3><p>Independent rule groups for Focus Mode, Content Safety and Exam Mode.</p></div>
+    </div>
+  </section>
+  <section class="panel" id="viva">
+    <h2>Common examiner questions</h2><p>Open any question to review a short, honest answer.</p>
+    <div class="questions">
+      <details><summary>1. Why did you select this problem?</summary><p>Students use social networks for communication and information, but distractions, unsafe sites and misleading claims can affect their studies and safety. We wanted to preserve useful access while providing practical controls.</p></details>
+      <details><summary>2. What is your proposed solution?</summary><p>SocialSentry combines Focus Mode, screen-time tracking, website management, Privacy Guardian, Fact Checker, Content Safety and Exam Mode inside a Chrome extension.</p></details>
+      <details><summary>3. Is this a social networking website?</summary><p>No. It is a companion browser extension that improves how students use existing social networking websites. It does not create accounts, chat rooms or a social feed.</p></details>
+      <details><summary>4. What is different about your solution?</summary><p>Our prototype combines student productivity, privacy alerts, claim verification assistance and age-related restrictions in one interface. The innovation is the integrated student-centered workflow, not a claim that individual features have never existed.</p></details>
+      <details><summary>5. How does Focus Mode block websites?</summary><p>We use Chrome's declarativeNetRequest API to install network rules based on the enabled domain list. Removing those rules restores access unless another protection mode independently blocks the same site.</p></details>
+      <details><summary>6. How do you calculate screen time?</summary><p>The background engine periodically records the active supported web domain when Chrome is focused and the user is considered active. It estimates browsing time, so it is not exact device-wide usage.</p></details>
+      <details><summary>7. How does Privacy Guardian work?</summary><p>It looks for HTTP, suspicious URL patterns, and sensitive input fields that may submit through an insecure connection. These are rule-based warnings, not a definitive malware or phishing verdict. It does not read entered field values.</p></details>
+      <details><summary>8. Does the Fact Checker identify fake news automatically?</summary><p>No. It highlights misleading-language signals and guides students to independently check evidence using external search. It cannot establish factual truth from words alone.</p></details>
+      <details><summary>9. How do you protect minors?</summary><p>Content Safety restricts configured adult and gambling domains, and a local across-site filter hides some pages and post cards containing recognized adult-rating or content labels. It does not identify every image, video or post.</p></details>
+      <details><summary>10. How does Exam Mode work?</summary><p>It saves a session end time and applies its own temporary website rules. Pause removes exam-only rules, resume reapplies them, and session completion removes them. Manual Focus Mode is independent.</p></details>
+      <details><summary>11. Is artificial intelligence used?</summary><p>No trained AI model is included in this prototype. The current implementation uses deterministic patterns, browser APIs and user-guided verification. Image and video classification with validated models would be future development.</p></details>
+      <details><summary>12. Where is user data stored?</summary><p>The extension uses local Chrome storage. Domain-level browsing estimates, privacy alerts and study history are saved locally. Fact Checker analyzes claim text locally and only sends a query to a search provider when the user chooses to search.</p></details>
+      <details><summary>13. How did you test the project?</summary><p>We checked syntax and used simulated browser API tests for blocking, tracking, privacy messages, claim analysis, content filtering and timer state. We also tested earlier versions in Chrome. The final version needs a last live regression test before the viva.</p></details>
+      <details><summary>14. Does the extension work on smartphones?</summary><p>This prototype is designed for supported desktop Chrome environments. It does not monitor mobile apps or the whole device.</p></details>
+      <details><summary>15. What is the future scope?</summary><p>Improve multilingual claim analysis, use independently validated detection models, enhance transparency and accessibility, and test institution-managed deployments with consent, data minimization and stronger safety controls.</p></details>
+    </div>
+  </section>
+  <section class="panel" id="limits">
+    <h2>Limitations and future scope</h2>
+    <ul class="limits">
+      <li>Website restrictions are confined to supported Chrome traffic and saved domain lists.</li>
+      <li>The local content filter can miss unlabelled or unsupported content, and can sometimes hide legitimate material.</li>
+      <li>Fact-checking is assisted verification, not automatic proof or a truth score.</li>
+      <li>Privacy Guardian produces warning indicators, not guaranteed protection.</li>
+      <li>Browsing and study-time measurements are estimates; timer alarms can be delayed during sleep or shutdown.</li>
+      <li>The extension is user-configurable, not tamper-proof parental controls.</li>
+    </ul>
+  </section>
+  <footer>SocialSentry V2.0.0 · Working student digital-wellbeing prototype · Use only actual live results in your examination.</footer>
+</main>
+</body></html>

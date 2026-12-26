@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSentry</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="logo">SS</div><div><h1>SocialSentry</h1><p>Student Safety System · v2.0.0</p></div></header>
+<div class="status" id="connectionStatus" role="status">Connecting to background engine…</div>
+<div class="quick-actions"><button id="dashboardBtn" class="primary">Student Dashboard</button><button id="openGuideBtn" class="secondary">Exam Guide</button></div>
+<section class="card">
+<div class="heading"><span class="feature-icon blue">◎</span><div><h2>Smart Focus Mode</h2><p>Reduce academic distractions.</p></div></div>
+<button id="focusBtn" class="primary" disabled>Loading Focus Mode…</button>
+<p id="focusStatus" class="note" role="status"></p>
+</section>
+<section class="card"><div class="heading"><span class="feature-icon blue">◷</span><div><h2>Exam Mode & Study Timer</h2><p id="examPopupStatus">Open to start a study session.</p></div></div><button id="openExamBtn" class="primary">Open Exam Mode</button></section>
+<section class="card"><div class="heading"><span class="feature-icon green">✓</span><div><h2>Content Safety Guardian</h2><p id="contentSafetyStatus">Manage age-appropriate website restrictions.</p></div></div><button id="openContentSafetyBtn" class="primary">Open Content Safety</button></section>
+<section class="card"><div class="heading"><span class="feature-icon purple">?</span><div><h2>Fact Checker</h2><p>Review claims before trusting or sharing them.</p></div></div>
+<button class="primary" id="checkSelectionBtn">Check selected text</button><button class="secondary" id="openFactCheckerBtn">Open Fact Checker</button><p class="note">Local signals and source verification guidance, not an automatic truth verdict.</p></section>
+<section class="card">
+<div class="heading"><span class="feature-icon green">✓</span><div><h2>Privacy Guardian</h2><p id="privacyStatus">Loading protection…</p></div><label class="switch"><input type="checkbox" id="privacyToggle" aria-label="Enable Privacy Guardian" disabled><span></span></label></div>
+<div class="stats">
+<div><small>Website Scans</small><strong id="privacyTotalScans" class="blue">—</strong></div>
+<div><small>Recent Alerts</small><strong id="privacyAlertCount" class="yellow">—</strong></div>
+<div><small>High-Risk Scans</small><strong id="privacyHighRisk" class="red">—</strong></div>
+<div><small>Insecure Forms</small><strong id="privacyInsecureForms" class="purple">—</strong></div>
+</div>
+<h3>Protection settings</h3>
+<div class="setting"><div>Insecure HTTP detection<small>Unencrypted connections</small></div><label class="switch"><input type="checkbox" id="httpDetectionToggle" aria-label="Insecure HTTP detection" disabled><span></span></label></div>
+<div class="setting"><div>Suspicious URL detection<small>Potential phishing indicators</small></div><label class="switch"><input type="checkbox" id="urlDetectionToggle" aria-label="Suspicious URL detection" disabled><span></span></label></div>
+<div class="setting"><div>Sensitive form protection<small>Insecure confidential-information fields</small></div><label class="switch"><input type="checkbox" id="formDetectionToggle" aria-label="Sensitive form protection" disabled><span></span></label></div>
+<button id="privacyDashboardBtn" class="secondary">View security analytics</button>
+<p class="note">Local, rule-based warnings are not a guarantee of safety.</p>
+</section>
+
+<p id="message" role="status" hidden></p>
+
+
+<footer>Browsing analytics and settings are stored locally.</footer>
+</main><script src="popup.js"></script>
+</body></html>

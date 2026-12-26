@@ -1,0 +1,4 @@
+/* Scoped to elements explicitly marked by the local filter. */
+html[data-socialsentry-page-filtered] > body { visibility: hidden !important; pointer-events: none !important; overflow: hidden !important; }
+html[data-socialsentry-page-filtered] { overflow: hidden !important; }
+[data-socialsentry-post-filtered] { display: none !important; }

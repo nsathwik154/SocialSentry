@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "SocialSentry",
+  "version": "2.0.0",
+  "description": "SocialSentry: student digital wellbeing, privacy, claim verification, content safety and study sessions.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation",
+    "declarativeNetRequest",
+    "alarms",
+    "idle"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SocialSentry",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js",
+        "claim-capture.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content-safety-rules.js",
+        "content-safety-filter.js"
+      ],
+      "css": [
+        "content-safety-filter.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

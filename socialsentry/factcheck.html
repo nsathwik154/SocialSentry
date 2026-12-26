@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SocialSentry | Fact Checker</title>
+<link rel="stylesheet" href="factcheck.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="dashboard.html" class="brand"><span class="logo">SS</span><span>SocialSentry<small>Student safety system</small></span></a>
+  <a class="back" href="dashboard.html">← Student Dashboard</a>
+</header>
+<main>
+  <div class="intro"><div><h1>Fact Checker</h1><p>Pause before sharing. Review how a claim is presented, then look for evidence.</p></div><span class="local"><i></i> Local analysis</span></div>
+  <div class="layout">
+    <section class="panel">
+      <div class="section-title"><h2>Review a claim</h2><button class="quiet" id="demoBtn" type="button">Try a fictional example</button></div>
+      <form id="claimForm">
+        <label for="claim">Text from a post, headline or message</label>
+        <textarea id="claim" placeholder="Paste a claim you want to review…" maxlength="3000" rows="7" required></textarea>
+        <div class="input-meta"><span id="draftStatus" role="status">Avoid private or identifying information.</span><span id="count">0 / 3000</span></div>
+        <div class="actions"><button class="primary" id="analyzeBtn" type="submit">Analyze claim</button><button class="secondary" id="clearBtn" type="button">Clear</button></div>
+      </form>
+      <p class="notice">Word patterns can be misleading, but they do not prove that a claim is false. A neutral-sounding claim may still be incorrect.</p>
+      <section id="result" hidden aria-live="polite">
+        <div class="result-head"><div><h3 id="resultTitle"></h3><p id="resultNote"></p></div><span id="signalCount" class="score"></span></div>
+        <div id="signalList" class="signals"></div>
+      </section>
+    </section>
+    <section class="panel evidence">
+      <h2>Evidence checklist</h2>
+      <p>Check each item only when you have verified it yourself. Completing the list is not a guarantee of accuracy.</p>
+      <div class="progress-row"><span id="checkCount">0 of 4 completed</span><span id="checkPercent">0%</span></div>
+      <div class="track"><div id="checkProgress"></div></div>
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox" class="evidence-check"><span><strong>Identify the original source</strong><small>Find the author, publication and original material.</small></span></label>
+        <label><input type="checkbox" class="evidence-check"><span><strong>Check date and context</strong><small>Is the claim current, complete and in the right context?</small></span></label>
+        <label><input type="checkbox" class="evidence-check"><span><strong>Find independent corroboration</strong><small>Compare more than one reliable, independent source.</small></span></label>
+        <label><input type="checkbox" class="evidence-check"><span><strong>Inspect the evidence</strong><small>Read the underlying document, data or original recording.</small></span></label>
+      </div>
+    </section>
+    <section class="panel sources wide">
+      <div class="section-title"><h2>Find independent sources</h2></div>
+      <p>Edit the search query before opening external services. Do not include private information.</p>
+      <label for="query">Search keywords or claim excerpt</label>
+      <div class="search-row"><input id="query" maxlength="250" placeholder="Enter a short, non-sensitive query"><button class="secondary" id="copyClaimBtn" type="button">Use claim excerpt</button></div>
+      <div class="source-grid">
+        <button class="source" id="webSearchBtn" type="button" disabled><strong>Search the web ↗</strong><small>Find original and independent sources</small></button>
+        <button class="source" id="factSearchBtn" type="button" disabled><strong>Search existing fact checks ↗</strong><small>Search for published verification articles</small></button>
+        <a class="source" href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener noreferrer"><strong>Fact Check Explorer ↗</strong><small>Search for a reviewed claim yourself</small></a>
+      </div>
+      <p class="notice">Search providers receive your query only when you click a search button. Search results require your own evaluation; SocialSentry does not fetch or verify them automatically.</p>
+    </section>
+  </div>
+  <footer>SocialSentry V2.0.0 · Student information-literacy prototype · Claim text is not saved to permanent extension storage.</footer>
+</main>
+<script src="factcheck.js"></script>
+</body>
+</html>

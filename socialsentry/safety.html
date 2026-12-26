@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SocialSentry | Content Safety Guardian</title><link rel="stylesheet" href="safety.css"></head>
+<body>
+<header class="topbar"><a href="dashboard.html" class="brand"><span class="logo">SS</span><span>SocialSentry<small>Student safety system</small></span></a><a class="back" href="dashboard.html">← Student Dashboard</a></header>
+<main>
+  <div class="intro"><div><h1>Content Safety Guardian</h1><p>Restrict known sites and hide some adult-rated pages and posts on other websites.</p></div><span class="status" id="engineStatus" role="status">Checking rules…</span></div>
+  <section class="hero panel">
+    <div><h2>Content Safety</h2><p id="masterStatus">Checking protection…</p><p class="note">Works independently of Focus Mode.</p></div>
+    <label class="switch"><input type="checkbox" id="masterToggle" aria-label="Enable Content Safety" disabled><span></span></label>
+  </section>
+  <div class="stats">
+    <div class="stat"><small>Active restricted domains</small><strong id="activeDomains">—</strong><p>Configured rules, not blocked-attempt counts</p></div>
+    <div class="stat"><small>Active categories</small><strong id="activeCategories">—</strong><p>Adult and gambling site lists</p></div>
+    <div class="stat"><small>Custom domains</small><strong id="customCount">—</strong><p>Personal restrictions</p></div>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <h2>Safety categories</h2><p>Choose which built-in domain lists to restrict when Content Safety is enabled.</p>
+      <div class="category"><span class="category-icon">18+</span><div><h3>Adult websites</h3><p>A limited built-in list of known adult websites.</p><small id="adultCount"></small></div><label class="switch"><input type="checkbox" id="adultToggle" aria-label="Restrict adult websites" disabled><span></span></label></div>
+      <div class="category"><span class="category-icon amber">₹</span><div><h3>Gambling websites</h3><p>A limited built-in list of known betting and gambling websites.</p><small id="gamblingCount"></small></div><label class="switch"><input type="checkbox" id="gamblingToggle" aria-label="Restrict gambling websites" disabled><span></span></label></div>
+      <div class="notice">Domain restrictions remain active independently of text filtering. They cover only listed domains.</div>
+    </section>
+    <section class="panel">
+      <div class="title-row"><h2>Custom safety list</h2><span id="customBadge" class="small-badge">0</span></div>
+      <p>Add another domain you want blocked whenever Content Safety is on.</p>
+      <form id="domainForm" class="toolbar"><input id="domainInput" placeholder="e.g. example.com" aria-label="Website domain" autocomplete="off" maxlength="253" required disabled><button class="primary" id="addDomainBtn" type="submit" disabled>+ Add</button></form>
+      <div id="domainList" class="domain-list"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="demo-head"><div><h2>Across-site content filter</h2><p>Inspect page titles, public metadata, recognizable post cards and media captions locally.</p></div><span class="small-badge" id="scanStatus">Off</span></div>
+      <div class="category"><span class="category-icon">⌕</span><div><h3>Hide adult-rated pages and posts</h3><p>When Content Safety is enabled, cover matched pages and hide matched post or media cards, including on websites not on the domain list.</p></div><label class="switch"><input type="checkbox" id="scanToggle" aria-label="Enable across-site content filter" disabled><span></span></label></div>
+      <div class="notice">The filter uses conservative text and age-rating rules. It does not inspect private form inputs, upload text, or analyze image/video pixels. New or mislabeled content can be missed; educational material can sometimes be hidden. Refresh existing tabs after updating the extension.</div>
+      <div class="actions"><button class="primary" id="previewBtn" disabled>Open content-filter demo ↗</button></div>
+      <p class="note">The demo opens a harmless mock feed with one age-labeled card. No inappropriate media is included.</p>
+    </section>
+    <section class="panel demo wide">
+      <div class="demo-head"><div><h2>Safe examination demo</h2><p>Test website blocking without opening any adult or gambling content.</p></div><span id="demoStatus" class="small-badge">Off</span></div>
+      <ol><li>Start the demo. Content Safety will turn on and add a temporary restriction for <strong>example.com</strong>.</li><li>Open the test website. Chrome should display a blocked-by-client message.</li><li>Stop the demo. The temporary restriction is removed; your other protection stays active.</li></ol>
+      <div class="actions"><button class="primary" id="startDemoBtn" disabled>Start safe demo</button><button class="secondary" id="testBtn" disabled>Open test website ↗</button><button class="secondary" id="stopDemoBtn" disabled>Stop demo</button></div>
+      <p class="note">If example.com is also in a custom or Focus Mode block list, remove that separate restriction before testing access after the demo.</p>
+    </section>
+  </div>
+  <div class="message" id="message" role="status" hidden></div>
+  <div class="repair" id="repairBox" hidden><p>Saved preferences and actual browser rules do not match. Reapply the saved settings to repair them.</p><button id="repairBtn" class="secondary" disabled>Repair protection</button></div>
+  <footer>SocialSentry V2.0.0 · Local student safety prototype. This is not tamper-proof parental control. The local filter covers only recognizable text indicators, not image or video pixels. It cannot guarantee protection, and applies only in this Chrome profile with the extension enabled.</footer>
+</main>
+<script src="safety.js"></script>
+</body></html>

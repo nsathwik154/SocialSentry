@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SocialSentry | Exam Mode</title><link rel="stylesheet" href="exam.css"></head>
+<body>
+<header class="topbar"><a href="dashboard.html" class="brand"><span class="logo">SS</span><span>SocialSentry<small>Student safety system</small></span></a><a class="back" href="dashboard.html">← Student Dashboard</a></header>
+<main>
+  <div class="intro"><div><h1>Exam Mode</h1><p>Set a study goal and protect your time from distracting websites.</p></div><span class="tag" id="connection" role="status">Connecting…</span></div>
+  <div class="layout">
+    <section class="panel timer">
+      <div class="title-row"><h2>Study timer</h2><span id="timerState" class="tag">Ready</span></div>
+      <div class="ring" id="ring" style="--progress:0%"><div><span id="timerClock" class="clock">25:00</span><small id="timerCaption">Choose a duration</small></div></div>
+      <p class="topic" id="activeTopic">No active session</p>
+      <form id="startForm">
+        <label for="topic">Subject or study goal (optional)</label><input type="text" id="topic" maxlength="80" placeholder="e.g. Mathematics revision" autocomplete="off">
+        <label for="duration">Duration (minutes)</label>
+        <div class="presets"><button type="button" class="preset" data-minutes="1">1 min demo</button><button type="button" class="preset selected" data-minutes="25">25 min</button><button type="button" class="preset" data-minutes="45">45 min</button><button type="button" class="preset" data-minutes="60">60 min</button></div>
+        <input type="number" id="duration" min="1" max="180" step="1" value="25" required>
+        <button class="primary start" id="startBtn" type="submit" disabled>Start study session</button>
+      </form>
+      <div class="actions" id="sessionActions" hidden><button class="primary" id="pauseBtn" disabled>Pause</button><button class="primary" id="resumeBtn" hidden disabled>Resume</button><button class="secondary danger" id="endBtn" disabled>End session</button></div>
+      <p class="notice" id="statusMessage" role="status" hidden></p>
+    </section>
+    <section class="panel">
+      <h2>Temporary distraction protection</h2><p>Exam Mode uses a snapshot of enabled domains in your Website Block Manager at the beginning of the session.</p>
+      <div class="protection"><span class="shield">✓</span><div><h3 id="restrictionStatus">No exam restrictions</h3><p id="restrictionDetail">Selected websites are restricted during running sessions only.</p></div></div>
+      <p id="focusNotice" class="notice">Manual Focus Mode is independent.</p>
+      <a href="dashboard.html#blockManager" class="link">Manage distracting websites ↗</a>
+      <div class="rules"><h3>How it works</h3><p>Start — activate temporary website rules.</p><p>Pause — release exam rules and freeze the timer.</p><p>Resume — apply exam rules again.</p><p>Finish — remove exam rules automatically.</p></div>
+      <p class="note">Already-loaded pages may need refreshing. Browser sleep or shutdown can delay alarm cleanup until Chrome wakes or starts again. Manual Focus Mode and Content Safety rules remain unchanged.</p>
+    </section>
+    <section class="panel history wide">
+      <div class="title-row"><div><h2>Study session history</h2><p>Stored locally; times represent elapsed study timers, not measured attention.</p></div><button class="secondary" id="clearHistoryBtn" disabled>Clear history</button></div>
+      <div class="stats"><div><small>Completed sessions</small><strong id="completedCount">0</strong></div><div><small>Total logged timer time</small><strong id="totalStudy">0m</strong></div><div><small>Sessions retained</small><strong id="historyCount">0</strong></div></div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+  <footer>SocialSentry V2.0.0 · Local study timer. Website blocking works only in this Chrome profile while the extension is enabled.</footer>
+</main>
+<script src="exam.js"></script>
+</body></html>
