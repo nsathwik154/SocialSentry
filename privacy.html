@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1322">
+<meta name="description" content="Privacy policy for the SocialSentry browser extension.">
+<title>Privacy Policy — SocialSentry</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1d;--surface:#111e30;--line:#293b53;--text:#f6f9ff;--muted:#b7c8dc;--accent:#9debc7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(850px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#0a1322}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{font-weight:750;font-size:20px;text-decoration:none;color:var(--text)}
+.brand-mark{display:inline-grid;place-items:center;background:var(--accent);color:#0a1822;border-radius:9px;width:36px;height:36px;margin-right:9px;font-weight:800}
+main{padding:38px 0 50px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0}
+h2{font-size:22px;line-height:1.35;margin:32px 0 10px}
+p{margin:0 0 14px;color:var(--muted)}
+ul{color:var(--muted);padding-left:24px;margin:0 0 16px}li{margin-bottom:10px}
+strong{color:var(--text)}
+.intro{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:22px 0}
+.intro p:last-child{margin:0}
+.date{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+@media(max-width:460px){header .wrap{flex-wrap:wrap}.intro{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><span class="brand-mark">SS</span>SocialSentry</a><a href="./">Project home</a></div></header>
+<main class="wrap">
+<h1>Privacy Policy</h1>
+<p class="date">Effective date: 27 December 2026 · Extension version 2.0.1</p>
+<div class="intro"><p><strong>SocialSentry processes browsing information on your device to help you manage distractions and recognize potential online risks.</strong> It does not require an account or operate a developer-run data collection server. The current extension contains no advertising, sales of user data, analytics telemetry service or cloud synchronization of extension data.</p></div>
+<h2>1. Scope and purpose</h2>
+<p>This policy describes SocialSentry, a student-focused browser extension for Microsoft Edge. Its purpose is to support focused, safer browsing with website restrictions, local screen-time estimates, security indicators, claim-checking assistance and study timers. It is developed and maintained as a student project by the SocialSentry project publisher.</p>
+<h2>2. Information processed</h2>
+<ul>
+<li><strong>Web history and activity:</strong> The extension reads the active tab's HTTP or HTTPS address and uses the hostname, local date, and an estimate of active browsing duration to build a screen-time dashboard. It checks whether the browser is focused and the device is active, rather than recording keystrokes or mouse positions. It also observes navigation and address changes for site blocking and security checks. Screen-time records are grouped by domain and date, not a detailed list of every page visited.</li>
+<li><strong>Security indicators:</strong> When Privacy Guardian is enabled, the extension examines URL patterns, connection protocol and relevant form-field attributes for potential risks. It stores security counters and up to the latest 100 alerts, including website hostnames, risk indicators, levels and timestamps. It does not read or record the values entered into password, payment or other website form fields.</li>
+<li><strong>Website content:</strong> When across-site Content Safety filtering is enabled, the extension locally checks bounded page titles, headings, metadata, visible post text and media labels for configured indicators. It attempts to exclude recognizable private messaging routes, editable controls and other private areas. Those exclusions are not exhaustive. It does not retain copies of scanned page text or media, or send them to a remote filtering service.</li>
+<li><strong>Fact-checking input:</strong> On request, the extension can import text that you select on a webpage (up to 3,000 characters). You may also type or paste a claim. Imported text is temporarily held in browser session storage, removed when retrieved, and accepted for import only within two minutes of creation. A draft that cannot be retrieved may remain in temporary session storage until it is cleared or the browser session ends. Local text analysis identifies language patterns; it does not determine whether a claim is true. Do not submit passwords, personal communications, identifying details, medical or financial information, or information about other people without their permission.</li>
+<li><strong>Preferences and study sessions:</strong> Your website blocklists, protection preferences, timer settings, optional study topic, and a history of up to 50 study sessions are saved locally. Avoid including private information in study topics.</li>
+</ul>
+<h2>3. Why browser permissions are needed</h2>
+<p>SocialSentry uses browser storage, tab access, navigation events, declarative network request rules, alarms and idle detection. These enable local settings and dashboard data, website blocking, risk checks, and timer management. Access to HTTP and HTTPS websites allows features to operate across websites rather than only on a single social network. The extension's own JavaScript and filtering rules are bundled with the installation.</p>
+<h2>4. Storage, retention and security</h2>
+<p>Settings, domain-level browsing statistics, security-alert history and study-session history are held in the browser's local extension storage. Data remains on your device until removed through available controls or removal of the extension. Security-alert and session histories are limited as described above. Screen-time data has no automatic expiration in V2.0.1. Temporary selection drafts use browser session storage. The extension relies on the browser's storage and security mechanisms; it does not add its own encryption to those records. Anyone with sufficient access to your browser profile or device may be able to access local data.</p>
+<h2>5. External websites and sharing</h2>
+<p>Local analysis and blocking do not require a developer-controlled server. The extension does not automatically send browsing records, security alerts, or study-session history to the developer or third parties. If you choose a web or fact-check search, the search terms you confirm are included in a new Google Search tab. Google receives those search terms and handles them under its own <a href="https://policies.google.com/privacy">privacy policy</a>. You can also choose to open Google Fact Check Explorer or leave a flagged page for Google. These external visits are subject to the relevant provider's practices. Opening an external search is optional; you can use the local claim-review tool without it. The extension does not sell user data, use it for advertising, or use it to assess creditworthiness.</p>
+<p>The project website and support repository are hosted by GitHub, which may process standard website access information according to the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. The extension download and installation platform may also operate under its own privacy practices.</p>
+<h2>6. Your choices and data controls</h2>
+<p>You can review domain-level usage in the dashboard, view your security alerts, see study-session history, edit website restrictions, and turn Focus Mode, Privacy Guardian and Content Safety off through the extension controls. On a fresh installation, Focus Mode, Privacy Guardian, Content Safety and browsing analytics initialize automatically. Saved protection choices are retained on subsequent use.</p>
+<p>Use the dashboard's <strong>Clear Security History</strong> control to delete stored security alerts and reset security counts. Use the Exam Mode <strong>Clear history</strong> control to delete study-session history. Clear claim text from the Fact Checker when finished. V2.0.1 does not have a separate switch for screen-time tracking or a dedicated screen-time deletion button. To stop all tracking and scanning, disable the extension; disabling retains saved data. To remove the extension's local stored settings and records, uninstall SocialSentry from the browser. External services may retain information obtained during visits under their own policies.</p>
+<h2>7. Student safety and limitations</h2>
+<p>SocialSentry is a student digital-wellbeing tool, not a parental-control service, verified fact-checking authority or guaranteed security system. It does not perform age verification or enforce tamper-resistant parental controls. Its rules can miss content and flag legitimate pages. For younger students, use appropriate parent or guardian supervision and applicable school or family safety controls. Do not use the extension to monitor another person's activity without their knowledge and permission.</p>
+<h2>8. Changes and contact</h2>
+<p>This policy applies to the current version and will be updated if its data practices change. For questions, feedback or assistance with data controls, contact the SocialSentry project through its <a href="https://github.com/nsathwik154/SocialSentry/issues">GitHub support page</a>. Issues posted there may be public; do not include browsing records, private claims, personal addresses, passwords or other sensitive information.</p>
+</main>
+<footer><div class="wrap">SocialSentry · <a href="./">Project website</a> · <a href="https://github.com/nsathwik154/SocialSentry">Source repository</a></div></footer>
+</body>
+</html>
