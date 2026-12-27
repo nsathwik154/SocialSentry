@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1221">
+<meta name="description" content="Download SocialSentry, a free student-focused Chrome and Edge extension prototype for mindful browsing, online safety and focused study.">
+<title>SocialSentry — Study smarter. Browse safer.</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1d;--surface:#101d30;--line:#26384f;--text:#f6f9ff;--muted:#a5b7cc;--accent:#9debc7;--blue:#79b8ff;--max:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:0 auto}
+header{border-bottom:1px solid #203146;background:#0a1322}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-size:21px;font-weight:750;letter-spacing:-.6px}
+.logo{width:40px;height:45px;display:grid;place-items:center;background:linear-gradient(160deg,#96eecc,#388cc6);clip-path:polygon(50% 0,96% 15%,92% 65%,50% 100%,8% 65%,4% 15%);color:#081523;font-size:15px;letter-spacing:-1px}
+nav{display:flex;gap:27px;align-items:center;font-size:14px;color:#bcd0e5}
+nav a:hover,.source:hover{color:var(--accent)}
+.nav-cta{padding:9px 16px;border-radius:8px;border:1px solid #668b9a;color:var(--accent);font-weight:650}
+.hero{position:relative;overflow:hidden;padding:90px 0 84px;background:radial-gradient(ellipse at 84% 30%,#153b4f75,transparent 55%),radial-gradient(ellipse at 20% 0%,#17315d65,transparent 50%)}
+.hero-inner{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;gap:9px;margin:0 0 18px}
+.eyebrow:before{content:"";display:inline-block;width:22px;height:2px;background:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,5.9vw,78px);line-height:1.06;letter-spacing:-.058em;font-weight:780}
+h1 span{color:var(--accent)}
+.hero-copy>p:not(.eyebrow){font-size:18px;line-height:1.75;color:#b5c4d7;margin-top:22px;max-width:550px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:9px;font-weight:700;line-height:1.35;font-size:15px;transition:transform .18s,background .18s}
+.button:hover{transform:translateY(-2px)}
+.primary{background:var(--accent);color:#09241d;box-shadow:0 10px 36px #47d3aa19}
+.primary:hover{background:#c7f7df}
+.secondary{border:1px solid #3a536c;background:#132237;color:var(--text)}
+.download-meta{font-size:13px!important;color:#9bafc7!important;margin-top:14px!important}
+.visual{position:relative;isolation:isolate;background:linear-gradient(145deg,#162a40,#0f1e30);border:1px solid #36556b;padding:25px;border-radius:22px;box-shadow:0 30px 80px #0006}
+.visual:before{content:"";position:absolute;inset:24px -14px -15px 24px;border:1px solid #36796a55;border-radius:24px;z-index:-1}
+.visual-top{display:flex;align-items:center;gap:10px;color:var(--text);font-size:16px;font-weight:700}
+.visual-top .logo{width:29px;height:33px;font-size:11px}
+.visual h2{font-size:25px;letter-spacing:-.7px;line-height:1.3;margin:22px 0 13px}
+.visual-line{display:flex;gap:13px;align-items:center;border-top:1px solid #2c4257;padding:14px 0}
+.dot-icon{width:38px;height:38px;border-radius:10px;background:#183c3c;color:#a5f1cb;display:grid;place-items:center;font-size:18px;font-weight:700;flex-shrink:0}
+.dot-icon.blue{background:#203b59;color:#a7d1ff}
+.visual-line strong{display:block;font-size:15px}
+.visual-line small{display:block;color:#a6b8c9;font-size:13px}
+.visual-line a{margin-left:auto;color:var(--accent);font-size:19px}
+.visual-note{font-size:12px;color:var(--muted);margin-top:12px}
+.strip{border-block:1px solid #26364b;background:#101b2d;padding:17px 0}
+.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;color:#c3d2e5;font-size:14px}
+.strip strong{color:var(--accent)}
+section{padding:70px 0}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;line-height:1.16}
+.lede{color:var(--muted);font-size:17px;max-width:700px;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;padding:23px}
+.feature h3{font-size:19px;letter-spacing:-.02em;margin:14px 0 8px}
+.feature p{color:#acbed4;font-size:15px;line-height:1.65}
+.install{background:#0c1727;border-block:1px solid #223248}
+.install-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;margin-top:30px}
+.steps{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:15px;align-items:start;border-bottom:1px solid #283a51;padding:12px 0 17px}
+.steps li:before{content:counter(step,decimal-leading-zero);font:700 15px/42px "Segoe UI",sans-serif;text-align:center;color:var(--accent);background:#183d39;border-radius:11px}
+.steps h3{font-size:18px;margin:0 0 4px}
+.steps p,.aside p{color:var(--muted);font-size:15px}
+code{font-size:14px;background:#182a40;border:1px solid #34506b;color:#a9d4ff;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+.copy{display:inline-flex;gap:5px;align-items:center;background:transparent;border:1px solid #46627a;color:var(--accent);border-radius:6px;padding:5px 9px;font:inherit;font-size:12px;cursor:pointer;margin-left:4px}
+.aside{align-self:start;background:#142437;border:1px solid #3b566c;border-radius:14px;padding:24px}
+.aside h3{font-size:21px;margin:0 0 12px}
+.aside .button{display:flex;margin:18px 0 8px;text-align:center}
+.aside hr{border:0;border-top:1px solid #36516a;margin:20px 0}
+.aside strong{color:var(--text)}
+.privacy-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:27px}
+.privacy-item{border-left:2px solid #73cca8;padding-left:17px}
+.privacy-item h3{font-size:19px;margin:0 0 6px}
+.privacy-item p{color:var(--muted);font-size:15px}
+.faq{padding-top:0}
+details{padding:17px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:650;font-size:17px;cursor:pointer;color:#edf5ff}
+details p{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:850px}
+footer{border-top:1px solid #26374c;background:#0b1524;padding:29px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-inner small{color:var(--muted)}
+.source{font-size:14px;color:#afd1f2}
+@media(max-width:900px){.hero-inner{gap:30px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:62px 0}.install-grid{gap:20px}.visual{padding:19px}}
+@media(max-width:690px){.header-inner{min-height:64px;gap:8px}.brand{font-size:18px}.logo{width:32px;height:37px}nav{gap:10px;font-size:12px}nav a:not(.nav-cta){display:none}.nav-cta{padding:8px 12px}.wrap{width:calc(100% - 32px)}.hero-inner,.install-grid,.privacy-layout{grid-template-columns:1fr}.hero{padding:48px 0}.hero-copy>p:not(.eyebrow){font-size:16px}.visual{margin:12px 9px 5px 0}.features{grid-template-columns:1fr}.strip-inner{grid-template-columns:1fr;gap:5px}.strip-inner span{font-size:13px}section{padding:48px 0}.install-grid{gap:23px}.actions .button{flex:1 0 auto}.privacy-layout{gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap header-inner">
+  <a class="brand" href="#home" aria-label="SocialSentry home"><span class="logo" aria-hidden="true">SS</span>SocialSentry</a>
+  <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#install">Installation</a><a href="#privacy">Privacy</a><a class="nav-cta" href="./socialsentry/SocialSentry-V2.0.1.zip" download>Download</a></nav>
+ </div>
+</header>
+<main id="home">
+<div class="hero">
+ <div class="wrap hero-inner">
+  <div class="hero-copy">
+   <p class="eyebrow">Free desktop browser extension</p>
+   <h1>Study smarter.<br><span>Browse safer.</span></h1>
+   <p>Take control of distractions, understand your browsing habits, and make more informed choices online. SocialSentry brings student digital wellbeing tools together in one browser extension.</p>
+   <div class="actions"><a class="button primary" href="./socialsentry/SocialSentry-V2.0.1.zip" download>↓ Download V2.0.1</a><a class="button secondary" href="#install">How to install ↗</a></div>
+   <p class="download-meta">Free ZIP download · Chrome and Edge · No account required</p>
+  </div>
+  <aside class="visual" aria-label="SocialSentry feature overview">
+   <div class="visual-top"><span class="logo" aria-hidden="true">SS</span> Your student toolkit</div>
+   <h2>More control over your browser.</h2>
+   <div class="visual-line"><span class="dot-icon" aria-hidden="true">✓</span><div><strong>Focus Mode</strong><small>Manage distracting websites</small></div><a href="#focus" aria-label="Learn about Focus Mode">↗</a></div>
+   <div class="visual-line"><span class="dot-icon blue" aria-hidden="true">◷</span><div><strong>Exam Mode</strong><small>Time your study sessions</small></div><a href="#exam" aria-label="Learn about Exam Mode">↗</a></div>
+   <div class="visual-line"><span class="dot-icon" aria-hidden="true">!</span><div><strong>Privacy Guardian</strong><small>Spot selected risk indicators</small></div><a href="#guardian" aria-label="Learn about Privacy Guardian">↗</a></div>
+   <div class="visual-line"><span class="dot-icon blue" aria-hidden="true">?</span><div><strong>Fact Checker</strong><small>Check claims before sharing</small></div><a href="#fact" aria-label="Learn about Fact Checker">↗</a></div>
+   <p class="visual-note">Feature overview. Controls become available after installation.</p>
+  </aside>
+ </div>
+</div>
+<div class="strip"><div class="wrap strip-inner"><span><strong>Free</strong> to download and use</span><span><strong>Local</strong> browsing records and preferences</span><span><strong>No account</strong> needed for the core tools</span></div></div>
+<section id="features">
+ <div class="wrap">
+  <h2>Designed for student life</h2>
+  <p class="lede">Keep learning and communicating on existing platforms, with tools that help you stay focused and aware.</p>
+  <div class="features">
+   <article class="feature" id="focus"><span class="dot-icon" aria-hidden="true">✓</span><h3>Focus &amp; Website Controls</h3><p>Focus Mode is on by default for new installations. Customize which websites to restrict and turn it off whenever needed.</p></article>
+   <article class="feature"><span class="dot-icon blue" aria-hidden="true">▥</span><h3>Screen Time</h3><p>Review estimated active browsing time and domain-wise usage statistics in the dashboard.</p></article>
+   <article class="feature" id="guardian"><span class="dot-icon" aria-hidden="true">!</span><h3>Privacy Guardian</h3><p>Receive rule-based warnings about insecure connections, suspicious URL patterns and sensitive form attributes.</p></article>
+   <article class="feature" id="fact"><span class="dot-icon blue" aria-hidden="true">?</span><h3>Smart Fact Checker</h3><p>Identify selected misleading-language signals and use evidence checklists and searches to investigate claims independently.</p></article>
+   <article class="feature"><span class="dot-icon" aria-hidden="true">⊘</span><h3>Content Safety</h3><p>Enabled by default for new installations. Restrict configured domains and filter some pages and posts using recognized age ratings and text labels.</p></article>
+   <article class="feature" id="exam"><span class="dot-icon blue" aria-hidden="true">◷</span><h3>Exam Mode</h3><p>Start a timed study session with temporary distraction restrictions, pause or resume, and review study history.</p></article>
+  </div>
+ </div>
+</section>
+<section class="install" id="install">
+ <div class="wrap">
+  <h2>Get started in five steps</h2>
+  <p class="lede">SocialSentry is currently distributed as an unpacked extension for desktop Chrome and Microsoft Edge, not through a browser add-ons store.</p>
+  <div class="install-grid">
+   <ol class="steps">
+    <li><div><h3>Download and extract</h3><p>Download the ZIP file, right-click it and choose Extract All. Keep the extracted folder somewhere you can find it.</p></div></li>
+    <li><div><h3>Open Chrome extensions</h3><p>In desktop Chrome, open <code id="chrome-url">chrome://extensions/</code>. <button class="copy" id="copy-address" type="button">Copy Chrome address</button></p><p>In Microsoft Edge, open <code id="edge-url">edge://extensions/</code>. <button class="copy" id="copy-edge-address" type="button">Copy Edge address</button></p><p id="copy-status" role="status" aria-live="polite"></p></div></li>
+    <li><div><h3>Turn on Developer mode</h3><p>Enable the Developer mode switch on the extensions page.</p></div></li>
+    <li><div><h3>Load the extension</h3><p>Click Load unpacked and select the extracted folder containing <code>manifest.json</code>. Review the requested permissions.</p></div></li>
+    <li><div><h3>Start using SocialSentry</h3><p>Open the extensions menu, pin SocialSentry and choose Student Dashboard. Refresh previously open websites before testing. Focus Mode and Content Safety are enabled by default for new installations.</p></div></li>
+   </ol>
+   <aside class="aside">
+    <h3>SocialSentry V2.0.1</h3>
+    <p>Student project prototype for supported desktop Chrome and Microsoft Edge browsers. New installations start with Focus Mode and Content Safety enabled. Existing preferences are retained on update.</p>
+    <a class="button primary" href="./socialsentry/SocialSentry-V2.0.1.zip" download>↓ Download ZIP</a>
+    <a class="source" href="https://github.com/nsathwik154/SocialSentry/tree/main/socialsentry">View project files on GitHub ↗</a>
+    <hr><p><strong>Updating an existing installation?</strong> Extract the new version and replace the matching files in your original extension folder, then reload from the extensions page. Avoid uninstalling if you want to keep your settings.</p>
+    <hr><p><strong>Using a school-managed computer?</strong> Ask the administrator whether unpacked extensions are allowed.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+<section id="privacy">
+ <div class="wrap">
+  <h2>Your data and online safety</h2>
+  <p class="lede">SocialSentry is built for local browser-based controls. Here is what it does and what it cannot guarantee.</p>
+  <div class="privacy-layout">
+   <article class="privacy-item"><h3>Local information</h3><p>Settings, browsing-time estimates, security alerts and study history are stored in your browser's local extension storage. Selected claim text can be temporarily stored for transfer to the Fact Checker page.</p></article>
+   <article class="privacy-item"><h3>Website permissions</h3><p>SocialSentry requests access to HTTP and HTTPS sites for its blocking, activity tracking and page checks. Privacy checks inspect form attributes, not entered passwords or credentials.</p></article>
+   <article class="privacy-item"><h3>External searches</h3><p>Fact Checker scans text locally for configured signals. When you choose to search the web, the query goes to an external search provider.</p></article>
+   <article class="privacy-item"><h3>Know the limits</h3><p>Rule-based warnings and filters may miss harmful content or flag legitimate information. Fact Checker is not an automatic truth detector. Screen time is estimated and controls apply only to supported desktop browser profiles.</p></article>
+  </div>
+ </div>
+</section>
+<section class="faq" id="faq">
+ <div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is SocialSentry completely free?</summary><p>Yes. This project is provided as a free public download. The core extension does not require an account, subscription or paid API.</p></details>
+  <details><summary>Does this work on my mobile phone?</summary><p>The current prototype is intended for supported desktop Chrome and Edge installations, not mobile apps or the whole device.</p></details>
+  <details><summary>Is this a new social networking platform?</summary><p>No. SocialSentry is a companion extension for existing websites. It does not provide its own social feed, accounts or messaging service.</p></details>
+  <details><summary>Can I still open a blocked website?</summary><p>You can turn off the relevant controls or edit the enabled domain list. Focus Mode, Content Safety and Exam Mode use independent rules, so more than one may be active.</p></details>
+  <details><summary>How do I report an issue?</summary><p>You can file an issue in the <a class="source" href="https://github.com/nsathwik154/SocialSentry/issues">project's GitHub repository</a>. Do not post private browsing records, credentials or personal details.</p></details>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap footer-inner"><div><a class="brand" href="#home"><span class="logo" aria-hidden="true">SS</span>SocialSentry</a><br><small>Student digital wellbeing prototype · V2.0.1</small></div><a class="source" href="https://github.com/nsathwik154/SocialSentry">GitHub repository ↗</a></div>
+</footer>
+<script>
+for(const [id,address] of [["copy-address","chrome://extensions/"],["copy-edge-address","edge://extensions/"]]) {
+ document.getElementById(id).addEventListener("click",async function(){
+  const status=document.getElementById("copy-status");
+  try{await navigator.clipboard.writeText(address);status.textContent="Address copied."}
+  catch{status.textContent="Please copy or type "+address+" manually."}
+ });
+}
+</script>
+</body>
+</html>

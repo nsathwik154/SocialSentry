@@ -1006,7 +1006,8 @@ async function initializeFocusEngine() {
 
     return applyFocusRules(
 
-        result.focusEnabled === true
+        // First installation only: enable by default. A deliberate OFF is retained.
+        result.focusEnabled !== false
     );
 }
 
@@ -2057,8 +2058,10 @@ chrome.runtime.onMessage.addListener(
                     sendResponse({ success: false, error: "Open the SocialSentry extension page." });
                     return;
                 }
-                sendResponse({ success: true, engine: "SocialSentry V1.6.1 integrated" });
-                return;
+                operation = ensureStartupProtection().then(()=>({
+                    success:true, engine:"SocialSentry V2.0.1 integrated"
+                }));
+                break;
 
 
             // ==============================
@@ -2339,18 +2342,107 @@ chrome.runtime.onMessage.addListener(
 // EXTENSION INITIALIZATION
 // ==========================================
 
+// V2.0.1: initialize only the Content Safety rule group on install/startup.
+// Keep the same rule list, IDs, normalization and lock as the settings page.
+const initializeContentSafetyEngine = (() => {
+  const RULE_IDS = {adult:20000,gambling:20001,custom:20002,demo:20003};
+  const STORAGE_KEY="contentSafetySettings", MAX_CUSTOM=200;
+  // Small, local starter lists for blocking only. No requests or visits are made to these domains.
+  const LISTS = {
+    adult:["pornhub.com","xvideos.com","xnxx.com","xhamster.com","redtube.com","youporn.com","tube8.com","spankbang.com","onlyfans.com","chaturbate.com"],
+    gambling:["bet365.com","betway.com","stake.com","1xbet.com","888casino.com","pokerstars.com","bwin.com","williamhill.com","betfair.com","22bet.com"]
+  };
+  const defaults={enabled:true,adult:true,gambling:true,custom:[],demo:false,scanPages:true};
+  const managedRuleIds=Object.values(RULE_IDS);
+  const normalizeDomain=value=>{
+    if(typeof value!=="string")return null;
+    let input=value.trim().toLowerCase();
+    if(!input || input.length>253 || /\s|\*|@/.test(input))return null;
+    try{
+      if(!/^https?:\/\//i.test(input))input="https://"+input;
+      const url=new URL(input);
+      if(!["http:","https:"].includes(url.protocol)||url.username||url.password||url.port)return null;
+      const host=url.hostname.replace(/^www\./,"").replace(/\.$/,"");
+      if(host.length>253||!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host))return null;
+      return host;
+    }catch{return null;}
+  };
+  function clean(raw){
+    const r=raw&&typeof raw==="object"?raw:{};
+    const custom=Array.isArray(r.custom)?[...new Set(r.custom.map(normalizeDomain).filter(Boolean))].slice(0,MAX_CUSTOM):[];
+    return{enabled:r.enabled===true,adult:r.adult!==false,gambling:r.gambling!==false,custom,demo:r.enabled===true&&r.demo===true,scanPages:r.scanPages!==false};
+  }
+  function makeRule(name,domains){
+    if(!domains.length)return null;
+    return{id:RULE_IDS[name],priority:2,action:{type:"block"},condition:{requestDomains:[...new Set(domains)].sort(),resourceTypes:["main_frame","sub_frame","media"]}};
+  }
+  function expectedRules(s){
+    if(!s.enabled)return [];
+    return [s.adult&&makeRule("adult",LISTS.adult),s.gambling&&makeRule("gambling",LISTS.gambling),makeRule("custom",s.custom),s.demo&&makeRule("demo",["example.com"])].filter(Boolean);
+  }
+  const ours=r=>managedRuleIds.includes(r.id);
+  // Ignore Chrome's ordering of resource types, domains and rule objects.
+  function signature(rules){
+    return JSON.stringify(rules.map(r=>({id:r.id,priority:r.priority,action:r.action.type,domains:[...(r.condition.requestDomains||[])].sort(),resources:[...(r.condition.resourceTypes||[])].sort()})).sort((a,b)=>a.id-b.id));
+  }
+
+  let queue=Promise.resolve();
+  async function reconcile(){
+    const saved=(await chrome.storage.local.get(STORAGE_KEY))[STORAGE_KEY];
+    const next=clean(saved && typeof saved==="object" ? saved : defaults);
+    const oldRules=(await chrome.declarativeNetRequest.getDynamicRules()).filter(ours);
+    const newRules=expectedRules(next);
+    const changed=signature(oldRules)!==signature(newRules);
+    if(changed){
+      await chrome.declarativeNetRequest.updateDynamicRules({
+        removeRuleIds:oldRules.map(r=>r.id),addRules:newRules});
+    }
+    if(!saved || JSON.stringify(saved)!==JSON.stringify(next)){
+      try{await chrome.storage.local.set({[STORAGE_KEY]:next});}
+      catch(error){
+        if(changed){
+          try{await chrome.declarativeNetRequest.updateDynamicRules({
+            removeRuleIds:newRules.map(r=>r.id),addRules:oldRules});}
+          catch(e){console.error("Content Safety rule rollback:",e);}
+        }
+        throw error;
+      }
+    }
+    const confirmed=(await chrome.declarativeNetRequest.getDynamicRules()).filter(ours);
+    if(signature(confirmed)!==signature(newRules))throw new Error("Content Safety rule synchronization failed.");
+    return next;
+  }
+  return function(){
+    const operation=queue.then(()=>globalThis.navigator?.locks?.request
+      ? globalThis.navigator.locks.request("socialsentry-content-safety",reconcile)
+      : reconcile());
+    queue=operation.catch(()=>{});
+    return operation;
+  };
+})();
+
+// First use waits for initialization. Reopening the popup never overrides a saved OFF.
+let startupProtectionPromise=null;
+function ensureStartupProtection(){
+  if(!startupProtectionPromise){
+    startupProtectionPromise=Promise.all([
+      queueFocusUpdate(initializeFocusEngine),
+      initializeContentSafetyEngine()
+    ]).catch(error=>{startupProtectionPromise=null;throw error;});
+  }
+  return startupProtectionPromise;
+}
+
 async function initializeSocialSentry() {
 
     console.log(
 
-        "Initializing SocialSentry V1.6.1..."
+        "Initializing SocialSentry V2.0.1..."
     );
 
     const results = await Promise.allSettled([
 
-        queueFocusUpdate(
-            initializeFocusEngine
-        ),
+        ensureStartupProtection(),
 
         startTracking(),
 
@@ -2381,7 +2473,7 @@ async function initializeSocialSentry() {
 
         initialized
 
-            ? "SocialSentry V1.6.1 initialization completed."
+            ? "SocialSentry V2.0.1 initialization completed."
 
             : "SocialSentry initialized with errors."
     );
